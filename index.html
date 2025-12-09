@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tulip Shop · Тюльпаны на 8 марта · Taldykorgan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tulip Shop — стильные букеты тюльпанов на 8 марта в Талдыкоргане. Заказы через WhatsApp и Instagram." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #050a18;
+      --accent: #ff4f8b;
+      --accent-soft: rgba(255, 79, 139, 0.25);
+      --accent-2: #ffd54f;
+      --text: #f9fafb;
+      --muted: #a1a5b5;
+      --card-bg: rgba(10, 15, 35, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.75);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --transition-fast: 0.22s ease;
+      --transition-slow: 0.6s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top, #13061f 0, #050816 45%, #02010a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 5% 0%, rgba(255, 79, 139, 0.24) 0, transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(255, 213, 79, 0.24) 0, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(255, 79, 139, 0.16) 0, transparent 55%);
+      opacity: 0.95;
+      z-index: -2;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px clamp(16px, 4vw, 32px) 70px;
+    }
+
+    /* NAVBAR */
+    .nav {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      margin-bottom: 24px;
+    }
+
+    .nav-inner {
+      backdrop-filter: blur(22px);
+      background: linear-gradient(135deg, rgba(5, 8, 22, 0.96), rgba(20, 8, 40, 0.9));
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background:
+        conic-gradient(from 210deg, #ff4f8b, #ffd54f, #ff4f8b);
+      padding: 2px;
+      box-shadow: 0 0 25px rgba(255, 79, 139, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 30% 0, rgba(255, 255, 255, 0.4), transparent 65%),
+        #050816;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-text-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .nav-text-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color var(--transition-fast), background var(--transition-fast), transform 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 79, 139, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ff4f8b, #ff8fb7);
+      color: #1f1725;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(255, 79, 139, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .nav-cta svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 32px rgba(255, 79, 139, 0.75);
+    }
+
+    .nav-burger {
+      display: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-burger span {
+      width: 14px;
+      height: 1.8px;
+      background: var(--text);
+      position: relative;
+      border-radius: 999px;
+    }
+    .nav-burger span::before,
+    .nav-burger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 14px;
+      height: 1.8px;
+      background: var(--text);
+      border-radius: 999px;
+    }
+    .nav-burger span::before {
+      top: -4px;
+    }
+    .nav-burger span::after {
+      top: 4px;
+    }
+
+    .nav-links-mobile {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 14px 10px;
+      border-radius: 18px;
+      background: rgba(5, 8, 22, 0.97);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.84rem;
+    }
+
+    .nav-links-mobile a {
+      display: block;
+      padding: 5px 0;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .nav-links-mobile a:hover {
+      color: #fff;
+    }
+
+    .nav-open .nav-links-mobile {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.35fr);
+      gap: clamp(22px, 4vw, 36px);
+      margin-top: 16px;
+      margin-bottom: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 79, 139, 0.35), transparent 60%),
+        rgba(5, 8, 22, 0.9);
+      border: 1px solid rgba(255, 79, 139, 0.6);
+      box-shadow: 0 8px 18px rgba(255, 79, 139, 0.45);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .badge-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background:
+        conic-gradient(from 200deg, #ff4f8b, #ffd54f, #ff4f8b);
+      padding: 3px;
+    }
+    .badge-dot-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: #050815;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3.1vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ff4f8b, #ffd54f, #ff4f8b);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .hero-tagline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .hero-tagline-bar {
+      width: 56px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 79, 139, 0.9), rgba(255, 213, 79, 0.9));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #ff4f8b, #ff8fb7);
+      color: #1f1725;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 18px 35px rgba(255, 79, 139, 0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.03);
+      box-shadow: 0 22px 40px rgba(255, 79, 139, 0.8);
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.2), transparent 60%);
+      color: var(--muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border var(--transition-fast), color var(--transition-fast), background var(--transition-fast), transform 0.18s ease;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255, 79, 139, 0.7);
+      color: #fff;
+      background: radial-gradient(circle at 100% 0, rgba(255, 79, 139, 0.25), transparent 60%);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-pill {
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .hero-meta-pill span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 0 0, #ff4f8b, transparent 70%);
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      padding: 14px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 79, 139, 0.35), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(255, 213, 79, 0.25), transparent 60%),
+        rgba(7, 9, 30, 0.98);
+      border: 1px solid rgba(255, 79, 139, 0.4);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      padding: 18px 18px 16px;
+      overflow: hidden;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -40%;
+      opacity: 0.5;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 79, 139, 0.45) 0, transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(255, 213, 79, 0.35) 0, transparent 45%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: orbitGlow 10s linear infinite alternate;
+    }
+
+    @keyframes orbitGlow {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+      50% { transform: translate3d(-10px, 8px, 0); opacity: 0.7; }
+      100% { transform: translate3d(10px, -10px, 0); opacity: 0.5; }
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-tag {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ffe5f0;
+      background: rgba(5, 5, 25, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-card-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ff4f8b;
+      box-shadow: 0 0 10px rgba(255, 79, 139, 0.9);
+    }
+
+    .hero-card-date {
+      font-size: 0.78rem;
+      color: rgba(248, 250, 252, 0.8);
+    }
+
+    .hero-circle {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 30% 0, rgba(255, 255, 255, 0.3), transparent 60%),
+        linear-gradient(135deg, #2a102f, #4b1034);
+      border: 1px solid rgba(255, 79, 139, 0.6);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .hero-circle-inner {
+      position: relative;
+      border-radius: 24px;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 79, 139, 0.28), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(255, 213, 79, 0.2), transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Бейдж Tulip Shop · 8 марта */
+    .hero-badge-main {
+      position: relative;
+      z-index: 2;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background:
+        linear-gradient(135deg, #ff4f8b, #ff8fb7);
+      color: #210818;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.65);
+      animation: floatBadge 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .hero-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .hero-badge-text-main {
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge-text-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .hero-circle-petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .petal {
+      position: absolute;
+      width: 26px;
+      height: 58px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #ffe6f0, #ff4f8b);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+      transform-origin: center bottom;
+      opacity: 0.95;
+      animation: sway 6s ease-in-out infinite;
+    }
+
+    .petal:nth-child(1) { left: 10%; bottom: -10px; transform: rotate(-14deg); animation-delay: -1s; }
+    .petal:nth-child(2) { left: 24%; bottom: -14px; transform: rotate(-4deg); animation-delay: -2.5s; }
+    .petal:nth-child(3) { left: 38%; bottom: -16px; transform: rotate(6deg); animation-delay: -3.5s; }
+    .petal:nth-child(4) { left: 55%; bottom: -12px; transform: rotate(-6deg); animation-delay: -4.3s; }
+    .petal:nth-child(5) { left: 70%; bottom: -10px; transform: rotate(10deg); animation-delay: -5.3s; }
+
+    @keyframes sway {
+      0% { transform: translateY(0) rotate(var(--r, 0)); }
+      50% { transform: translateY(-4px) rotate(calc(var(--r, 0) + 4deg)); }
+      100% { transform: translateY(0) rotate(var(--r, 0)); }
+    }
+
+    .hero-bottom-row {
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: rgba(248, 250, 252, 0.9);
+    }
+
+    .hero-stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .hero-stat-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .hero-progress {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-progress-bar {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff4f8b, #ffd54f);
+      width: 0%;
+      transition: width 1.6s ease-out;
+    }
+
+    .hero-card-pill {
+      align-self: flex-end;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.68rem;
+      color: rgba(248, 250, 252, 0.9);
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.18), transparent 65%);
+    }
+
+    .hero-card-pill span {
+      font-size: 0.86rem;
+      color: #ffe5f0;
+      font-weight: 600;
+    }
+
+    .floating-chip {
+      position: absolute;
+      inset: auto auto 9% -4%;
+      transform: translate3d(0, 0, 0);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      color: #180711;
+      background: linear-gradient(135deg, #ffd54f, #ffeaa7);
+      box-shadow: 0 22px 35px rgba(0, 0, 0, 0.8);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      animation: floatChip 4.8s ease-in-out infinite;
+    }
+
+    @keyframes floatChip {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .floating-chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 46px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-title-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ff4f8b;
+      box-shadow: 0 0 10px rgba(255, 79, 139, 0.9);
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 360px;
+      text-align: right;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40% 40% 60% -20%;
+      background: radial-gradient(circle at 0 0, rgba(255, 79, 139, 0.25), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* BOUQUET VARIANTS */
+    .bouquet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bouquet-card {
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      padding: 14px 14px 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transform: translateY(0);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      cursor: default;
+    }
+
+    .bouquet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85);
+      border-color: rgba(255, 79, 139, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .bouquet-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .bouquet-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bouquet-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .bouquet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bouquet-chip {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 79, 139, 0.6);
+      font-size: 0.74rem;
+      color: #ffe5f0;
+      background: rgba(255, 79, 139, 0.12);
+    }
+
+    /* ORDER STEPS */
+    .order-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 16px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 79, 139, 0.75);
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe5f0;
+      background: rgba(255, 79, 139, 0.18);
+      flex-shrink: 0;
+    }
+
+    .step-text strong {
+      color: #e5e7eb;
+    }
+
+    .order-info-card {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .order-info-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-info-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      font-size: 0.78rem;
+    }
+
+    /* CONTACTS */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .contact-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    .contact-link {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 79, 139, 0.7);
+      padding-bottom: 1px;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .contact-link:hover {
+      color: #ffdbe8;
+      border-color: #ffdbe8;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .section-sub {
+        text-align: left;
+        max-width: none;
+      }
+      .order-grid,
+      .contacts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-burger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-inline: 10px;
+      }
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      .hero-card {
+        padding: 14px;
+      }
+    }
+.animate-tag {
+    animation: fadeUp 1.2s ease-out forwards;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+  </style>
+</head>
+<body>
+<div class="noise"></div>
+
+<main>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner" id="navbar">
+      <div class="nav-logo">
+        <div class="logo-badge">
+          <div class="logo-badge-inner">TS</div>
+        </div>
+        <div>
+          <div class="nav-text-title">Tulip Shop</div>
+          <div class="nav-text-sub">Тюльпаны на 8 марта · Taldykorgan</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#bouquets">Букеты</a>
+        <a href="#order">Как заказать</a>
+        <a href="#contacts">Контакты</a>
+        <button class="nav-cta" onclick="scrollToSection('contacts')">
+          Заказ по WhatsApp
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h11.2M13 7l5 5-5 5" stroke="#1f1725" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="nav-burger" id="navBurger">
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-links-mobile" id="navMobile">
+      <a href="#bouquets">Букеты</a>
+      <a href="#order">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text reveal">
+      <div class="badge">
+        <div class="badge-dot">
+          <div class="badge-dot-inner">8</div>
+        </div>
+        Tulip Shop · Тюльпаны к 8 марта
+      </div>
+
+      <h1 class="hero-title">
+        Живые тюльпаны для <span>самых важных женщин</span> в вашей жизни
+      </h1>
+
+      <p class="hero-sub">
+        Собираем аккуратные и стильные букеты из свежих тюльпанов. Работаем в
+        Талдыкоргане, бережно упаковываем и помогаем подобрать букет под ваш запрос.
+      </p>
+
+      <div class="hero-tagline">
+        <div class="hero-tagline-bar"></div>
+        <span>
+          Напишите нам — подберём букет по количеству, цвету и настроению, а также поможем с подписью к открытке.
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToSection('bouquets')">
+          Посмотреть варианты букетов
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12l7 7 7-7" stroke="#1f1725" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn-ghost" onclick="scrollToSection('contacts')">
+          Сразу написать в WhatsApp или Instagram
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-meta-pill">
+          <span></span>
+          <div>Город: Талдыкорган</div>
+        </div>
+        <div class="hero-meta-pill">
+          <span></span>
+          <div>Повод: 8 марта · маме, девушке, коллегам</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="hero-orbit"></div>
+
+         <div class="hero-card-header">
+          <div class="hero-card-tag animate-tag">
+
+            <div class="hero-card-tag-dot"></div>
+            Ваш лучший выбор
+          </div>
+
+        <div class="hero-circle">
+          <div class="hero-circle-inner">
+            <div class="hero-circle-petals">
+              <div class="petal" style="--r:-14deg;"></div>
+              <div class="petal" style="--r:-4deg;"></div>
+              <div class="petal" style="--r:6deg;"></div>
+              <div class="petal" style="--r:-6deg;"></div>
+              <div class="petal" style="--r:10deg;"></div>
+            </div>
+
+            <div class="hero-badge-main">
+              <div class="hero-badge-icon">🌷</div>
+              <div>
+                <div class="hero-badge-text-main">Tulip Shop</div>
+                <div class="hero-badge-text-sub">Тюльпаны · 8 марта · Taldykorgan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+       
+  </section>
+
+        
+
+       
+  </section>
+
+  <!-- BOUQUETS -->
+  <section id="bouquets" class="reveal">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="section-title-dot"></div>
+        Варианты букетов
+        <span>Выберите формат по количеству</span>
+      </div>
+      <p class="section-sub">
+        Вы можете выбрать один из готовых форматов или написать нам свой запрос,
+        если нужен особенный букет.
+      </p>
+    </div>
+
+    <div class="bouquet-grid">
+      <div class="bouquet-card">
+        <div class="bouquet-badge">Формат 1</div>
+        <div class="bouquet-title">15 тюльпанов</div>
+        <div class="bouquet-desc">
+          Лаконичный букет, подходит, если вы хотите сделать аккуратный и
+          тёплый подарок маме, подруге или коллеге.
+        </div>
+        <div class="bouquet-meta">
+          <span>Одна гамма или микс по вашему желанию</span>
+          <span class="bouquet-chip">Популярный выбор</span>
+        </div>
+      </div>
+
+      <div class="bouquet-card">
+        <div class="bouquet-badge">Формат 2</div>
+        <div class="bouquet-title">25–35 тюльпанов</div>
+        <div class="bouquet-desc">
+          Объёмный букет, который смотрится празднично и эффектно. Отличный
+          вариант, если вы хотите произвести впечатление.
+        </div>
+        <div class="bouquet-meta">
+          <span>Можно сочетать несколько оттенков</span>
+          <span class="bouquet-chip">Для особенного человека</span>
+        </div>
+      </div>
+
+      <div class="bouquet-card">
+        <div class="bouquet-badge">Формат 3</div>
+        <div class="bouquet-title">51+ тюльпан</div>
+        <div class="bouquet-desc">
+          Большой букет для очень важного повода. Мы подбираем цвета, упаковку
+          и форму так, чтобы букет выглядел нарядно и гармонично.
+        </div>
+        <div class="bouquet-meta">
+          <span>Количество по вашей задумке</span>
+          <span class="bouquet-chip">Вау-эффект</span>
+        </div>
+      </div>
+
+      <div class="bouquet-card">
+        <div class="bouquet-badge">Формат 4</div>
+        <div class="bouquet-title">Индивидуальный заказ</div>
+        <div class="bouquet-desc">
+          Если у вас есть конкретная идея по цвету, количеству или упаковке —
+          напишите нам. Соберём букет под ваш запрос.
+        </div>
+        <div class="bouquet-meta">
+          <span>Фото-референс можно прислать в WhatsApp</span>
+          <span class="bouquet-chip">Под вас</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order" class="reveal">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="section-title-dot"></div>
+        Как оформить заказ
+        <span>Всего несколько шагов</span>
+      </div>
+      <p class="section-sub">
+        Напишите нам удобным способом. Ниже — кратко, какую информацию лучше
+        указать, чтобы мы быстрее собрали для вас букет.
+      </p>
+    </div>
+
+    <div class="order-grid">
+      <div class="card">
+        <div class="card-tag">Шаги</div>
+        <h3 class="card-title">1–3 шага до готового букета</h3>
+        <div class="card-body">
+          <div class="steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-text">
+                <strong>Напишите в WhatsApp или Instagram.</strong><br />
+                Сообщите, на какую дату нужен букет и в каком городе вы будете забирать — Талдыкорган.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-text">
+                <strong>Скажите, сколько примерно тюльпанов вы хотите.</strong><br />
+                Можно просто выбрать формат: 15, 25–35, 51+ или индивидуальный.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-text">
+                <strong>Уточните цвет и для кого букет.</strong><br />
+                Например: «для мамы, нравятся нежные оттенки» или «для девушки, хочу яркие оттенки».
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card order-info-card">
+        <div class="card-tag">Когда лучше писать</div>
+        <h3 class="card-title">Чтобы точно успеть</h3>
+        <div class="card-body">
+          <p>
+            На 8 марта спрос всегда высокий. Чтобы мы успели забронировать для вас нужное количество и цвет тюльпанов,
+            лучше написать заранее.
+          </p>
+          <div class="order-info-row">
+            <div class="order-info-pill">
+              Оптимально: за 3–5 дней до даты
+            </div>
+            <div class="order-info-pill">
+              Можно уточнить наличие за 1–2 дня
+            </div>
+            <div class="order-info-pill">
+              В день 8 марта — по наличию на момент обращения
+            </div>
+          </div>
+          <p style="margin-top: 10px;">
+            Если вам нужен особенный букет, напишите, пожалуйста, чуть раньше — так мы сможем лучше подготовиться.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="reveal">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="section-title-dot"></div>
+        Контакты
+        <span>Tulip Shop · Taldykorgan</span>
+      </div>
+      <p class="section-sub">
+        Выберите удобный способ связи — ответим, договоримся о формате
+        и времени получения букета.
+      </p>
+    </div>
+
+    <div class="contacts-grid">
+      <div class="card">
+        <div class="card-tag">Связаться с нами</div>
+        <h3 class="card-title">WhatsApp и звонок</h3>
+        <div class="card-body">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              Телефон / WhatsApp:
+              <br />
+              <a class="contact-link" href="tel:+77775941910">+7 777 594 19 10</a>
+            </div>
+          </div>
+          <p class="contact-note">
+            Можно написать сообщение или позвонить. Если мы не ответили сразу,
+            обязательно перезвоним или напишем вам.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Социальные сети</div>
+        <h3 class="card-title">Instagram Tulip Shop</h3>
+        <div class="card-body">
+          <div class="contact-item">
+            <div class="contact-icon">📷</div>
+            <div>
+              Instagram:
+              <br />
+              <a class="contact-link" href="https://www.instagram.com/tulpany.taldykorgan/?hl=ru" target="_blank" rel="noopener">
+                @tulpany.taldykorgan
+              </a>
+            </div>
+          </div>
+          <p class="contact-note">
+            В профиле вы можете посмотреть фото букетов и написать нам в Direct,
+            если так удобнее.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Tulip Shop · Тюльпаны на 8 марта · Taldykorgan</span>
+    <span>Живые тюльпаны, аккуратная упаковка и внимательное отношение к каждому заказу.</span>
+  </footer>
+</main>
+
+<script>
+  // Плавный скролл
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Мобильное меню
+  const navBurger = document.getElementById("navBurger");
+  const navMobile = document.getElementById("navMobile");
+  const navbar = document.getElementById("navbar");
+
+  if (navBurger) {
+    navBurger.addEventListener("click", () => {
+      navbar.classList.toggle("nav-open");
+    });
+  }
+  if (navMobile) {
+    navMobile.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("nav-open");
+      });
+    });
+  }
+
+  // Reveal-анимация при скролле
+  const revealEls = document.querySelectorAll(".reveal");
+  function handleReveal() {
+    const triggerBottom = window.innerHeight * 0.85;
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < triggerBottom) {
+        el.classList.add("visible");
+      }
+    });
+  }
+  window.addEventListener("scroll", handleReveal);
+  window.addEventListener("load", handleReveal);
+
+  // Анимация количества тюльпанов и загрузки
+  const tulipCountEl = document.getElementById("tulipCount");
+  const loadBar = document.getElementById("loadBar");
+
+  window.addEventListener("load", () => {
+    // Счётчик
+    if (tulipCountEl) {
+      let current = 0;
+      const target = 101;
+      const duration = 1200;
+      const start = performance.now();
+
+      function animateCount(time) {
+        const progress = Math.min((time - start) / duration, 1);
+        current = Math.floor(progress * target);
+        tulipCountEl.textContent = current;
+        if (progress < 1) requestAnimationFrame(animateCount);
+      }
+      requestAnimationFrame(animateCount);
+    }
+
+    // Прогресс загрузки
+    if (loadBar) {
+      setTimeout(() => {
+        loadBar.style.width = "85%";
+      }, 400);
+    }
+  });
+</script>
+</body>
+</html>
